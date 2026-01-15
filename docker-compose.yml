@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    container_name: fastapi_dev
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    volumes:
+      # ESTO ES LA CLAVE:
+      # Mapeamos la carpeta local './app' a '/code/app' dentro del contenedor.
+      # Cualquier cambio que hagas en tu PC se verá dentro inmediatamente.
+      - ./app:/code/app
+    environment:
+      - REFRESH_INTERVAL=1
